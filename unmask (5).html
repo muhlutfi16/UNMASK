@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNMASK - Gen Z Financial Reality Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2D3FE0;
+    --pink: #FF4DAD;
+    --yellow: #D4FF00;
+    --dark: #0a0a0f;
+    --card-bg: #141420;
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.5);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--pink); letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px; transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover { color: var(--text); border-color: var(--card-border); background: rgba(255,255,255,0.04); }
+
+  @media (max-width: 640px) {
+    nav {
+      flex-direction: column; justify-content: center;
+      height: auto; padding: 10px 1rem; gap: 8px;
+    }
+    .nav-logo { font-size: 1.1rem; }
+    .nav-links { gap: 4px; }
+    .nav-links a {
+      font-size: 0.72rem; padding: 5px 10px;
+    }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 2rem 4rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,63,224,0.25) 0%, transparent 70%);
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,255,0,0.1); border: 1px solid rgba(212,255,0,0.3);
+    color: var(--yellow); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-badge span { width:6px; height:6px; background: var(--yellow); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 800; line-height: 0.9; letter-spacing: -3px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 .pink { color: var(--pink); }
+  .hero p { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 auto 2.5rem; }
+  .fomo-meter {
+    display: inline-flex; flex-direction: column; align-items: flex-start;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 1.25rem 1.75rem; margin-bottom: 2.5rem; text-align: left;
+  }
+  .fomo-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .fomo-bar-wrap { width: 240px; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-bottom: 6px; }
+  .fomo-bar-fill { height: 100%; width: 78%; background: linear-gradient(90deg, var(--blue), var(--pink)); border-radius: 4px; }
+  .fomo-caption { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 28px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s; border: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--pink); color: #fff; }
+  .btn-primary:hover { background: #ff33a0; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.4); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 0.75rem;
+  }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 0.5rem; }
+  .section-sub { color: var(--muted); margin-bottom: 2.5rem; max-width: 520px; }
+  .divider { border: none; border-top: 1px solid var(--card-border); max-width: 1000px; margin: 0 auto; }
+
+  /* QUIZ */
+  #scanner { padding-top: 3rem; }
+  .quiz-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .q-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(255,255,255,0.15); }
+  .q-num { font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .q-text { font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.4; }
+  .q-opts { display: flex; gap: 6px; }
+  .q-btn {
+    flex: 1; padding: 7px 4px; font-size: 0.75rem; font-weight: 600;
+    border-radius: 8px; border: 1.5px solid; cursor: pointer;
+    transition: all 0.15s; background: transparent; letter-spacing: 0.03em;
+  }
+  .q-btn.never { color: #6ee7b7; border-color: rgba(110,231,183,0.3); }
+  .q-btn.never.active, .q-btn.never:hover { background: rgba(110,231,183,0.15); border-color: #6ee7b7; }
+  .q-btn.sometimes { color: #fcd34d; border-color: rgba(252,211,77,0.3); }
+  .q-btn.sometimes.active, .q-btn.sometimes:hover { background: rgba(252,211,77,0.15); border-color: #fcd34d; }
+  .q-btn.often { color: #f87171; border-color: rgba(248,113,113,0.3); }
+  .q-btn.often.active, .q-btn.often:hover { background: rgba(248,113,113,0.15); border-color: #f87171; }
+
+  .analyze-wrap { text-align: center; margin: 2rem 0; }
+  .quiz-progress { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+  .progress-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 1.5rem; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--pink)); border-radius: 2px; transition: width 0.3s; }
+
+  /* RESULTS */
+  #results-panel {
+    display: none;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2rem; margin-top: 2rem;
+  }
+  #results-panel.show { display: block; }
+  .result-header { text-align: center; margin-bottom: 2rem; }
+  .result-score-ring {
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 4px solid;
+    font-family: 'Syne', sans-serif;
+  }
+  .result-score-num { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+  .result-score-label { font-size: 0.65rem; color: var(--muted); }
+  .result-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .result-desc { color: var(--muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto; }
+  .result-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 1rem; text-align: center;
+  }
+  .stat-val { font-size: 1.6rem; font-weight: 700; font-family: 'Syne', sans-serif; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .breakdown-title { font-weight: 600; margin-bottom: 1rem; }
+  .breakdown-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .breakdown-name { font-size: 0.85rem; width: 160px; flex-shrink: 0; }
+  .breakdown-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; }
+  .breakdown-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+  .breakdown-pct { font-size: 0.8rem; color: var(--muted); width: 36px; text-align: right; }
+  .tips-list { list-style: none; margin-top: 1.5rem; }
+  .tips-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--card-border);
+    font-size: 0.9rem;
+  }
+  .tips-list li:last-child { border: none; }
+  .tip-icon { color: var(--yellow); flex-shrink: 0; margin-top: 2px; }
+  .result-actions { display: flex; gap: 12px; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+
+  /* SIMULATOR */
+  #simulator { border-top: 1px solid var(--card-border); padding-top: 5rem; }
+  .sim-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .sim-card {
+    background: var(--card-bg); border: 1.5px solid var(--card-border);
+    border-radius: 16px; padding: 1.5rem; cursor: pointer; transition: all 0.2s;
+  }
+  .sim-card:hover { border-color: rgba(255,77,173,0.4); }
+  .sim-card.active { border-color: var(--pink); background: rgba(255,77,173,0.06); }
+  .sim-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .sim-card-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .sim-card-desc { font-size: 0.8rem; color: var(--muted); }
+  .sim-panel {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2rem; display: none;
+  }
+  .sim-panel.show { display: block; }
+  .sim-controls { margin-bottom: 2rem; }
+  .sim-control-row { display: flex; align-items: center; gap: 16px; margin-bottom: 1.25rem; }
+  .sim-control-label { font-size: 0.85rem; width: 180px; flex-shrink: 0; }
+  .sim-control-row input[type=range] { flex: 1; accent-color: var(--pink); }
+  .sim-control-row .sim-val { font-weight: 700; width: 100px; text-align: right; font-size: 0.9rem; }
+  .sim-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .sim-result-card {
+    border-radius: 12px; padding: 1.25rem; text-align: center;
+    border: 1px solid;
+  }
+  .sim-result-card.bad { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.25); }
+  .sim-result-card.good { background: rgba(110,231,183,0.08); border-color: rgba(110,231,183,0.25); }
+  .sim-result-card.neutral { background: rgba(252,211,77,0.08); border-color: rgba(252,211,77,0.25); }
+  .sim-result-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .sim-result-val { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; }
+  .sim-result-card.bad .sim-result-val { color: #f87171; }
+  .sim-result-card.good .sim-result-val { color: #6ee7b7; }
+  .sim-result-card.neutral .sim-result-val { color: #fcd34d; }
+  .sim-chart { margin-top: 2rem; }
+  .sim-chart-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.4s; }
+  .bar.spent { background: linear-gradient(0deg, rgba(248,113,113,0.6), rgba(248,113,113,0.9)); }
+  .bar.saved { background: linear-gradient(0deg, rgba(110,231,183,0.6), rgba(110,231,183,0.9)); }
+  .bar-label { font-size: 0.65rem; color: var(--muted); }
+  .sim-insight {
+    margin-top: 1.5rem; padding: 1rem 1.25rem;
+    background: rgba(212,255,0,0.06); border: 1px solid rgba(212,255,0,0.2);
+    border-radius: 12px; font-size: 0.9rem;
+  }
+  .sim-insight strong { color: var(--yellow); }
+
+  /* POSITIVE TRENDS */
+  #trends { border-top: 1px solid var(--card-border); padding-top: 5rem; }
+  .trends-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .trend-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 1.5rem; transition: all 0.2s;
+  }
+  .trend-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .trend-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+  .trend-name { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .trend-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+  .trend-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 1rem;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .trend-badge.hot { background: rgba(248,113,113,0.15); color: #f87171; }
+  .trend-badge.rising { background: rgba(110,231,183,0.15); color: #6ee7b7; }
+  .trend-badge.viral { background: rgba(255,77,173,0.15); color: var(--pink); }
+  .trend-btn {
+    width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.15);
+    background: transparent; color: var(--text); font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none;
+  }
+  .trend-btn:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+  .trend-btn svg { width: 16px; height: 16px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted); font-size: 0.85rem;
+  }
+  footer .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--pink); margin-bottom: 0.5rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2rem; max-width: 500px; width: 100%; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem; background: transparent;
+    border: 1px solid var(--card-border); color: var(--muted); width: 32px; height: 32px;
+    border-radius: 8px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 600px) {
+    .result-stats { grid-template-columns: repeat(2, 1fr); }
+    .sim-results { grid-template-columns: 1fr; }
+    .sim-control-row { flex-wrap: wrap; }
+    .sim-control-label { width: 100%; }
+    .breakdown-name { width: 120px; }
+    .hero { padding-top: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">UNMASK</div>
+  <div class="nav-links">
+    <a href="#scanner">Scanner</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#trends">Positive Trends</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge"><span></span> Gen Z Financial Reality Check</div>
+    <h1>STOP<br>BUYING<br><span class="pink">FOR FOMO.</span></h1>
+    <p>Platform interaktif untuk membantu Gen Z memahami pengaruh social pressure, overconsumption, dan keputusan finansial impulsif sebelum terlambat.</p>
+    <div class="fomo-meter">
+      <div class="fomo-label">Today's FOMO Level</div>
+      <div class="fomo-bar-wrap"><div class="fomo-bar-fill" id="hero-bar-fill"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="fomo-caption" id="hero-caption">"Kamu lebih sering spending untuk validasi sosial daripada kebutuhan pribadi."</div>
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--pink)" id="hero-score">78%</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#scanner" class="btn btn-primary">Start Reality Check ↓</a>
+      <a href="#trends" class="btn btn-outline">Explore Trends</a>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<section id="scanner">
+  <div class="section-tag">🔍 Social Pressure Scanner</div>
+  <h2 class="section-title">FOMO Assessment Quiz</h2>
+  <p class="section-sub">30 pertanyaan komprehensif untuk mengukur tingkat FOMO dan tekanan sosial dalam keputusan finansialmu. Jawab jujur ya!</p>
+
+  <div class="quiz-progress" id="quiz-progress">0 / 30 pertanyaan dijawab</div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+  <div class="quiz-grid" id="quiz-grid"></div>
+
+  <div class="analyze-wrap">
+    <button class="btn btn-primary" onclick="analyzeQuiz()" style="font-size:1.1rem;padding:16px 40px;">ANALYZE MY HABITS 🔥</button>
+  </div>
+
+  <div id="results-panel">
+    <div class="result-header">
+      <div class="result-score-ring" id="result-ring">
+        <div class="result-score-num" id="result-score">--</div>
+        <div class="result-score-label">FOMO SCORE</div>
+      </div>
+      <h3 class="result-title" id="result-title">--</h3>
+      <p class="result-desc" id="result-desc">--</p>
+    </div>
+
+    <div class="result-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-fomo" style="color:var(--pink)">-</div>
+        <div class="stat-lbl">FOMO Index</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-leak" style="color:#f87171">-</div>
+        <div class="stat-lbl">Monthly Leak Est.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-health" style="color:#6ee7b7">-</div>
+        <div class="stat-lbl">Financial Health</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="breakdown-title">Breakdown per Kategori</div>
+      <div id="breakdown-bars"></div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="breakdown-title">💡 Rekomendasi untukmu</div>
+      <ul class="tips-list" id="tips-list"></ul>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="resetQuiz()">Coba Lagi</button>
+      <a href="#simulator" class="btn btn-outline">Lihat Simulasi →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SIMULATOR SECTION -->
+<section id="simulator">
+  <div class="section-tag">⚡ Reality Decision Simulator</div>
+  <h2 class="section-title">Kalau kamu gini...<br>masa depanmu bakal gini.</h2>
+  <p class="section-sub">Pilih skenario gaya hidupmu dan lihat dampak nyatanya dalam angka riil 1–5 tahun ke depan.</p>
+
+  <div class="sim-cards">
+    <div class="sim-card" onclick="selectSim('nongkrong')">
+      <div class="sim-card-icon">🧋</div>
+      <div class="sim-card-name">Nongkrong 4x/minggu</div>
+      <div class="sim-card-desc">Kopi mahal, makan enak, lifestyle FOMO</div>
+    </div>
+    <div class="sim-card" onclick="selectSim('paylater')">
+      <div class="sim-card-icon">💳</div>
+      <div class="sim-card-name">Langganan Paylater</div>
+      <div class="sim-card-desc">Beli sekarang, bayar belakangan — always</div>
+    </div>
+    <div class="sim-card" onclick="selectSim('invest')">
+      <div class="sim-card-icon">📈</div>
+      <div class="sim-card-name">Invest Rp20.000/hari</div>
+      <div class="sim-card-desc">Konsisten investasi kecil tapi rutin</div>
+    </div>
+    <div class="sim-card" onclick="selectSim('tiktok')">
+      <div class="sim-card-icon">📱</div>
+      <div class="sim-card-name">Belanja TikTok Viral</div>
+      <div class="sim-card-desc">Checkout setiap ada tren baru di FYP</div>
+    </div>
+  </div>
+
+  <div class="sim-panel" id="sim-panel">
+    <div id="sim-inner"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- POSITIVE TRENDS -->
+<section id="trends">
+  <div class="section-tag">✨ Positive Trends</div>
+  <h2 class="section-title">Stay Trendy<br>Without Going Broke.</h2>
+  <p class="section-sub">Tren positif yang lagi ramai di Gen Z — biar FOMO-mu bisa diarahin ke hal yang beneran worth it.</p>
+
+  <div class="trends-grid">
+    <div class="trend-card">
+      <div class="trend-emoji">💸</div>
+      <div class="trend-badge hot">🔥 Hot</div>
+      <div class="trend-name">No Spend Weekend</div>
+      <div class="trend-desc">Challenge anti-boros 48 jam tanpa pengeluaran lifestyle. Banyak Gen Z ngerasa lebih "kaya" mental setelah cobain ini.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2edo5n/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2JwaHj/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-emoji">🍜</div>
+      <div class="trend-badge rising">↑ Rising</div>
+      <div class="trend-name">Budget Date</div>
+      <div class="trend-desc">Hangout estetik tanpa bikin dompet panik. Date under Rp100k tapi tetap meaningful dan bisa di-post.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2ebkQB/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2e4Kb6/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-emoji">🏦</div>
+      <div class="trend-badge viral">💫 Viral</div>
+      <div class="trend-name">75 Hard Saving</div>
+      <div class="trend-desc">Nabung minimal Rp10.000 setiap hari selama 75 hari tanpa skip. Kecil tapi konsisten = Rp750.000+ terkumpul.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2eqf4g/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2eQNHG/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-emoji">👗</div>
+      <div class="trend-badge rising">↑ Rising</div>
+      <div class="trend-name">Secondhand Fashion</div>
+      <div class="trend-desc">Tetap stylish tanpa overconsumption. Thrifting dan preloved makin keren, makin hemat, makin ramah lingkungan.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2eHTm7/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2ewvy4/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-emoji">📵</div>
+      <div class="trend-badge hot">🔥 Hot</div>
+      <div class="trend-name">Digital Minimalism</div>
+      <div class="trend-desc">Kurangi screen time dan toxic comparison dari media sosial. Less scroll = less FOMO = more money saved.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2dLcmq/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2dLBF3/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-emoji">📊</div>
+      <div class="trend-badge viral">💫 Viral</div>
+      <div class="trend-name">Micro Investing</div>
+      <div class="trend-desc">Mulai investasi dari nominal kecil — reksa dana, saham, atau emas digital. Rp10.000/hari bisa jadi jutaan dalam setahun.</div>
+      <div style="display:flex;gap:8px;">
+        <a href="https://vt.tiktok.com/ZSx2eKE3f/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 1
+        </a>
+        <a href="https://vt.tiktok.com/ZSx2dd1DU/" target="_blank" class="trend-btn" style="flex:1;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;flex-shrink:0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.94a8.16 8.16 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          Video 2
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">UNMASK</div>
+  <p>See what's really influencing you.</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;">by CORTIS — Design Thinking Project</p>
+</footer>
+
+<script>
+const questions = [
+  // Indikator 1: Social Comparison & Insecurity (Q1-7) — pink
+  {q:"Seberapa sering kamu merasa insecure atau merasa tertinggal setelah melihat pencapaian finansial atau gaya hidup orang lain di Instagram/TikTok?", cat:"social_comparison", ind:1},
+  {q:"Apakah kamu suka membandingkan jumlah pengeluaran atau barang yang kamu miliki dengan apa yang dimiliki oleh teman sekampusmu?", cat:"social_comparison", ind:1},
+  {q:"Seberapa sering kamu merasa hidupmu kurang seru atau 'kalah mulu' dibanding kehidupan para influencer yang kamu ikuti?", cat:"social_comparison", ind:1},
+  {q:"Apakah kamu merasa cemas atau overthinking ketika melihat teman-temanmu memposting foto sedang berkumpul di tempat hits tanpa dirimu?", cat:"social_comparison", ind:1},
+  {q:"Seberapa sering kamu merasa harus terlihat sukses atau mapan di media sosial demi mendapatkan pengakuan dari lingkunganmu?", cat:"social_comparison", ind:1},
+  {q:"Apakah kamu merasa tertekan secara mental jika tidak bisa menyamai standar gaya hidup (pakaian, gawai, tempat nongkrong) kelompok bermainmu?", cat:"social_comparison", ind:1},
+  {q:"Seberapa sering kamu memantau story atau postingan orang lain hanya untuk memastikan bahwa gaya hidupmu masih setara dengan mereka?", cat:"social_comparison", ind:1},
+  // Indikator 2: Digital Trend Obsession (Q8-15) — ungu
+  {q:"Seberapa sering kamu membeli suatu barang (baju, aksesori, kosmetik) hanya karena barang tersebut sedang viral atau lewat di FYP TikTok-mu?", cat:"digital_trend", ind:2},
+  {q:"Apakah kamu langsung mencari cara untuk membeli tiket konser atau menghadiri acara yang sedang ramai diperbincangkan di media sosial?", cat:"digital_trend", ind:2},
+  {q:"Seberapa sering kamu rela mengantre panjang atau membayar lebih demi mencoba makanan atau minuman yang lagi hype minggu ini?", cat:"digital_trend", ind:2},
+  {q:"Apakah kamu merasa harus segera membeli gadget atau pakaian model terbaru agar tidak dianggap ketinggalan zaman oleh lingkunganmu?", cat:"digital_trend", ind:2},
+  {q:"Seberapa sering kamu merasa panik atau buru-buru membeli sesuatu karena takut kehabisan (panic buying/FOMO buying) akibat promosi yang masif di internet?", cat:"digital_trend", ind:2},
+  {q:"Apakah keputusan belanjamu sangat dipengaruhi oleh ulasan, rekomendasi, atau racun belanja dari para influencer?", cat:"digital_trend", ind:2},
+  {q:"Seberapa sering kamu merasa cemas jika tidak tahu tren terbaru, istilah gaul, atau gosip yang sedang ramai dibahas di media sosial hari ini?", cat:"digital_trend", ind:2},
+  {q:"Apakah kamu merasa penggunaan media sosial secara langsung membuat pengeluaran bulananmu menjadi membengkak?", cat:"digital_trend", ind:2},
+  // Indikator 3: Peer Pressure & The Need to Belong (Q16-22) — tosca
+  {q:"Seberapa sering kamu memaksakan diri untuk ikut nongkrong di kafe mahal bersama teman-teman, meskipun kondisi keuanganmu sedang menipis?", cat:"peer_pressure", ind:3},
+  {q:"Apakah kamu merasa takut dianggap membosankan (boring) atau 'pelit' oleh teman-temanmu jika kamu memilih untuk berhemat?", cat:"peer_pressure", ind:3},
+  {q:"Seberapa sering kamu berbohong atau menyembunyikan kondisi finansialmu yang sebenarnya demi terlihat keren di depan circle pertemananmu?", cat:"peer_pressure", ind:3},
+  {q:"Apakah kamu merasa malu atau gengsi jika harus menolak ajakan pergi atau menolak patungan karena uang sakumu pas-pasan?", cat:"peer_pressure", ind:3},
+  {q:"Seberapa sering kamu membeli pakaian (outfit) baru yang mahal hanya untuk digunakan pada satu acara atau satu kali sesi foto bersama teman?", cat:"peer_pressure", ind:3},
+  {q:"Apakah kamu merasa harus selalu menyetujui keputusan kelompok dalam hal memilih tempat makan atau berlibur, meskipun itu di luar anggaranmu?", cat:"peer_pressure", ind:3},
+  {q:"Seberapa sering kamu merasa cemas akan dikucilkan atau tidak diajak lagi dalam agenda bermain jika kamu terlalu sering menolak karena alasan finansial?", cat:"peer_pressure", ind:3},
+  // Indikator 4: Financial Myopia & Impulsive Spending (Q23-30) — oranye
+  {q:"Seberapa sering kamu langsung melakukan checkout barang di e-commerce karena tergiur diskon, padahal kamu sama sekali tidak membutuhkannya?", cat:"financial_myopia", ind:4},
+  {q:"Apakah kamu menggunakan layanan Paylater atau pinjaman online hanya untuk mendanai kebutuhan gaya hidup (lifestyle) atau hiburan?", cat:"financial_myopia", ind:4},
+  {q:"Seberapa sering kamu mengalami situasi di mana uang bulananmu habis di awal waktu karena terlalu banyak dialokasikan untuk kebutuhan bersenang-senang?", cat:"financial_myopia", ind:4},
+  {q:"Apakah kamu sering melupakan esensi menabung atau berinvestasi karena merasa menghabiskan uang untuk kepuasan saat ini (healing/flexing) jauh lebih penting?", cat:"financial_myopia", ind:4},
+  {q:"Seberapa sering kamu mengabaikan untuk memeriksa sisa saldo rekening tabunganmu sebelum memutuskan untuk melakukan transaksi belanja impulsif?", cat:"financial_myopia", ind:4},
+  {q:"Apakah kamu melewatkan pembuatan rencana anggaran bulanan (budgeting) yang ketat untuk mengontrol arus keuanganmu?", cat:"financial_myopia", ind:4},
+  {q:"Seberapa sering kamu tidak memiliki dana darurat (emergency fund) yang tersimpan karena uangmu selalu habis terpakai untuk konsumsi gaya hidup?", cat:"financial_myopia", ind:4},
+  {q:"Apakah kamu merasakan penyesalan yang mendalam setelah melakukan pembelian secara impulsif hanya demi memenuhi kepuasan sesaat?", cat:"financial_myopia", ind:4}
+];
+
+const answers = new Array(30).fill(null);
+const scoreMap = {never:0, sometimes:1, often:2};
+const scoreMapReverse = {never:2, sometimes:1, often:0};
+
+const indColors = {
+  1: { bg: 'rgba(255,77,173,0.08)', border: 'rgba(255,77,173,0.25)', label: 'rgba(255,77,173,0.9)', name: 'Social Comparison' },
+  2: { bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.25)', label: 'rgba(167,139,250,0.9)', name: 'Digital Trend Obsession' },
+  3: { bg: 'rgba(20,184,166,0.08)', border: 'rgba(20,184,166,0.25)', label: 'rgba(45,212,191,0.9)', name: 'Peer Pressure' },
+  4: { bg: 'rgba(251,146,60,0.08)', border: 'rgba(251,146,60,0.25)', label: 'rgba(251,146,60,0.9)', name: 'Financial Myopia' }
+};
+
+function buildQuiz() {
+  const grid = document.getElementById('quiz-grid');
+  grid.innerHTML = '';
+  questions.forEach((q, i) => {
+    const c = indColors[q.ind];
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q-' + i;
+    card.style.background = c.bg;
+    card.style.borderColor = c.border;
+    card.innerHTML = `
+      <div class="q-num" style="color:${c.label}">IND ${q.ind} · PERTANYAAN ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">
+        <button class="q-btn never" onclick="setAnswer(${i},'never')">Tidak Pernah</button>
+        <button class="q-btn sometimes" onclick="setAnswer(${i},'sometimes')">Kadang</button>
+        <button class="q-btn often" onclick="setAnswer(${i},'often')">Sering</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function setAnswer(i, val) {
+  const card = document.getElementById('q-' + i);
+  const c = indColors[questions[i].ind];
+  if (answers[i] === val) {
+    answers[i] = null;
+    card.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+    card.style.borderColor = c.border;
+    card.style.background = c.bg;
+  } else {
+    answers[i] = val;
+    card.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+    card.querySelector('.q-btn.' + val).classList.add('active');
+    card.style.borderColor = c.label;
+    card.style.background = c.bg;
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = answers.filter(a => a !== null).length;
+  document.getElementById('quiz-progress').textContent = `${done} / 30 pertanyaan dijawab`;
+  document.getElementById('progress-fill').style.width = (done/30*100) + '%';
+}
+
+function analyzeQuiz() {
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 5) {
+    alert(`Masih ada ${unanswered} pertanyaan belum dijawab. Coba jawab lebih banyak ya untuk hasil yang akurat! 😊`);
+    const firstNull = answers.indexOf(null);
+    document.getElementById('q-' + firstNull).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const cats = {social_comparison:[], digital_trend:[], peer_pressure:[], financial_myopia:[]};
+  questions.forEach((q, i) => {
+    const val = answers[i] ?? 'sometimes';
+    const score = q.reverse ? scoreMapReverse[val] : scoreMap[val];
+    cats[q.cat].push(score);
+  });
+
+  const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0;
+  const catScores = {};
+  Object.keys(cats).forEach(k => { catScores[k] = Math.round(avg(cats[k]) * 50); });
+
+  const totalScore = Math.round(Object.values(catScores).reduce((a,b)=>a+b,0) / 4);
+
+  let title, desc, color, tips;
+  if (totalScore <= 25) {
+    title = "🟢 Financial Aware!";
+    desc = "Kamu udah cukup sadar soal finansial dan nggak gampang terpengaruh FOMO. Keep it up — kamu on track menuju financial freedom!";
+    color = '#6ee7b7';
+    tips = [
+      "Pertahankan kebiasaan cek saldo sebelum checkout",
+      "Mulai micro investing untuk tumbuhkan aset",
+      "Share tips finansialmu ke teman — jadi positive influencer!",
+      "Set target finansial jangka panjang yang lebih ambisius"
+    ];
+  } else if (totalScore <= 50) {
+    title = "🟡 Social Pressure Aware";
+    desc = "Kamu sadar ada pengaruh sosial, tapi masih sering tergoda. Beberapa kebiasaan kecil bisa menguras tabunganmu tanpa kamu sadari.";
+    color = '#fcd34d';
+    tips = [
+      "Terapkan 24-hour rule: tunggu 1 hari sebelum checkout impulsif",
+      "Buat budget bulanan dan track pengeluaran lifestyle",
+      "Kurangi scrolling TikTok 30 menit per hari untuk redam FOMO",
+      "Mulai darurat fund minimal 1 bulan pengeluaran"
+    ];
+  } else if (totalScore <= 70) {
+    title = "🟠 High FOMO Alert!";
+    desc = "FOMO dan social pressure cukup kuat mempengaruhi keputusanmu. Banyak pengeluaran yang didriven by validation, bukan kebutuhan nyata.";
+    color = '#fb923c';
+    tips = [
+      "Audit pengeluaranmu bulan ini — tandai yang FOMO vs kebutuhan",
+      "Unfollow akun yang bikin kamu ngerasa 'kurang'",
+      "Coba No Spend Weekend selama sebulan",
+      "Bicara ke teman yang punya mindset finansial sehat",
+      "Hindari belanja saat lagi emosional atau habis scroll medsos"
+    ];
+  } else {
+    title = "🔴 FOMO Overload!";
+    desc = "Social pressure sangat dominan dalam keputusanmu. Pengeluaran impulsif bisa mengancam stabilitas finansialmu secara serius. Saatnya UNMASK dan refleksi diri!";
+    color = '#f87171';
+    tips = [
+      "Stop semua langganan lifestyle yang tidak esensial sekarang",
+      "Cari teman accountability untuk journaling finansial",
+      "Konsultasi ke financial advisor atau ikut komunitas finansial Gen Z",
+      "Hapus app e-commerce dari homescreen selama 2 minggu",
+      "Ikuti program 75 Hard Saving untuk reset kebiasaan",
+      "Ingat: validasi diri tidak butuh validasi dompet orang lain"
+    ];
+  }
+
+  const leakEst = Math.round((totalScore / 100) * 3500000);
+  const leakStr = leakEst >= 1000000
+    ? 'Rp' + (leakEst/1000000).toFixed(1) + 'JT'
+    : 'Rp' + leakEst.toLocaleString('id-ID');
+  const healthScore = 100 - totalScore;
+
+  document.getElementById('result-score').textContent = totalScore;
+  document.getElementById('result-ring').style.borderColor = color;
+  document.getElementById('result-ring').style.color = color;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-desc').textContent = desc;
+  document.getElementById('stat-fomo').textContent = totalScore + '/100';
+  document.getElementById('stat-leak').textContent = '~' + leakStr + '/bln';
+  document.getElementById('stat-health').textContent = healthScore + '%';
+
+  const heroCaptions = {
+    0:  '"Kamu sangat sadar finansial dan tidak mudah terpengaruh FOMO. Keep it up!"',
+    25: '"Kamu mulai sadar tapi masih sering tergoda social pressure."',
+    50: '"FOMO cukup kuat mempengaruhi keputusan belanjamu."',
+    75: '"Social pressure sangat dominan dalam keputusanmu. Saatnya refleksi!"'
+  };
+  const heroCaption = totalScore <= 25 ? heroCaptions[0]
+    : totalScore <= 50 ? heroCaptions[25]
+    : totalScore <= 75 ? heroCaptions[50]
+    : heroCaptions[75];
+
+  const heroBar = document.getElementById('hero-bar-fill');
+  const heroScoreEl = document.getElementById('hero-score');
+  const heroCaptionEl = document.getElementById('hero-caption');
+  if (heroBar) { heroBar.style.width = totalScore + '%'; }
+  if (heroScoreEl) { heroScoreEl.textContent = totalScore + '%'; }
+  if (heroCaptionEl) { heroCaptionEl.textContent = heroCaption; }
+
+  const catLabels = {social_comparison:'Social Comparison & Insecurity', digital_trend:'Digital Trend Obsession', peer_pressure:'Peer Pressure & Need to Belong', financial_myopia:'Financial Myopia & Impulsive Spending'};
+  const catColors = {social_comparison:'#FF4DAD', digital_trend:'#a78bfa', peer_pressure:'#2dd4bf', financial_myopia:'#fb923c'};
+  const bbEl = document.getElementById('breakdown-bars');
+  bbEl.innerHTML = '';
+  Object.keys(catScores).forEach(k => {
+    const pct = catScores[k];
+    bbEl.innerHTML += `
+      <div class="breakdown-item">
+        <div class="breakdown-name" style="font-size:0.8rem">${catLabels[k]}</div>
+        <div class="breakdown-bar-wrap">
+          <div class="breakdown-bar-fill" style="width:${pct}%;background:${catColors[k]}"></div>
+        </div>
+        <div class="breakdown-pct">${pct}%</div>
+      </div>`;
+  });
+
+  const tipEl = document.getElementById('tips-list');
+  tipEl.innerHTML = tips.map(t => `<li><span class="tip-icon">→</span><span>${t}</span></li>`).join('');
+
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+  setTimeout(() => panel.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+function resetQuiz() {
+  answers.fill(null);
+  document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.q-card').forEach((c, i) => {
+    const col = indColors[questions[i].ind];
+    c.style.borderColor = col.border;
+    c.style.background = col.bg;
+  });
+  document.getElementById('results-panel').classList.remove('show');
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('quiz-progress').textContent = '0 / 30 pertanyaan dijawab';
+  const heroBar = document.getElementById('hero-bar-fill');
+  const heroScoreEl = document.getElementById('hero-score');
+  const heroCaptionEl = document.getElementById('hero-caption');
+  if (heroBar) heroBar.style.width = '78%';
+  if (heroScoreEl) heroScoreEl.textContent = '78%';
+  if (heroCaptionEl) heroCaptionEl.textContent = '"Kamu lebih sering spending untuk validasi sosial daripada kebutuhan pribadi."';
+  document.getElementById('scanner').scrollIntoView({behavior:'smooth'});
+}
+
+buildQuiz();
+
+// ---- SIMULATOR ----
+const simData = {
+  nongkrong: {
+    title: '🧋 Nongkrong 4x/minggu',
+    controls: [
+      {id:'freq', label:'Frekuensi per minggu', min:1, max:7, val:4, step:1, fmt: v => `${v}x/minggu`},
+      {id:'spend', label:'Pengeluaran per sesi (Rp)', min:50000, max:500000, val:150000, step:10000, fmt: v => 'Rp' + v.toLocaleString('id-ID')},
+      {id:'years', label:'Simulasi (tahun)', min:1, max:5, val:3, step:1, fmt: v => `${v} tahun`}
+    ],
+    calc(c) {
+      const monthly = c.freq * 4 * c.spend;
+      const total = monthly * 12 * c.years;
+      const savedIfStop = total * 0.6;
+      const invested = savedIfStop * Math.pow(1.08, c.years);
+      return {
+        bad: {label:'Total Habis', val:'Rp' + Math.round(total/1000000).toFixed(1) + 'JT'},
+        neutral: {label:'Bisa Dihemat', val:'Rp' + Math.round(savedIfStop/1000000).toFixed(1) + 'JT'},
+        good: {label:'Kalau Diinvestasikan', val:'Rp' + Math.round(invested/1000000).toFixed(1) + 'JT'},
+        bars: [monthly, monthly*0.6, monthly*0.6*1.08],
+        insight: `Dengan nongkrong <strong>${c.freq}x seminggu</strong>, kamu spending <strong>Rp${Math.round(monthly).toLocaleString('id-ID')}/bulan</strong>. Kalau 60% dihemat dan diinvestasikan selama ${c.years} tahun, bisa jadi <strong>Rp${Math.round(invested/1000000).toFixed(1)}JT</strong>!`
+      };
+    }
+  },
+  paylater: {
+    title: '💳 Langganan Paylater',
+    controls: [
+      {id:'limit', label:'Limit paylater aktif (Rp)', min:500000, max:10000000, val:2000000, step:100000, fmt: v => 'Rp' + v.toLocaleString('id-ID')},
+      {id:'usage', label:'% limit yang dipakai/bln', min:10, max:100, val:70, step:5, fmt: v => `${v}%`},
+      {id:'years', label:'Simulasi (tahun)', min:1, max:5, val:2, step:1, fmt: v => `${v} tahun`}
+    ],
+    calc(c) {
+      const monthly = c.limit * (c.usage/100);
+      const interest = monthly * 0.025;
+      const totalDebt = monthly * 12 * c.years;
+      const totalInterest = interest * 12 * c.years;
+      const riskScore = Math.min(99, Math.round(c.usage * 1.2));
+      return {
+        bad: {label:'Total Utang', val:'Rp' + Math.round(totalDebt/1000000).toFixed(1) + 'JT'},
+        neutral: {label:'Bunga Terbayar', val:'Rp' + Math.round(totalInterest/1000000).toFixed(1) + 'JT'},
+        good: {label:'Risiko Utang Impulsif', val: riskScore + '%'},
+        bars: [monthly, interest*5, monthly*0.3],
+        insight: `Paylater limit Rp${(c.limit/1000000).toFixed(1)}JT dengan usage ${c.usage}% = spending <strong>Rp${Math.round(monthly).toLocaleString('id-ID')}/bulan</strong>. Bunga tersembunyi bisa mencapai <strong>Rp${Math.round(totalInterest).toLocaleString('id-ID')}/tahun</strong>. Risiko overdebt: <strong>${riskScore}%</strong>.`
+      };
+    }
+  },
+  invest: {
+    title: '📈 Invest Rp20.000/hari',
+    controls: [
+      {id:'daily', label:'Nominal investasi/hari (Rp)', min:5000, max:200000, val:20000, step:5000, fmt: v => 'Rp' + v.toLocaleString('id-ID')},
+      {id:'rate', label:'Estimasi return/tahun (%)', min:5, max:20, val:12, step:1, fmt: v => `${v}%`},
+      {id:'years', label:'Simulasi (tahun)', min:1, max:5, val:5, step:1, fmt: v => `${v} tahun`}
+    ],
+    calc(c) {
+      const monthly = c.daily * 30;
+      const total = monthly * 12 * c.years;
+      const invested = total * Math.pow(1 + c.rate/100, c.years);
+      const profit = invested - total;
+      return {
+        bad: {label:'Total Ditabung', val:'Rp' + Math.round(total/1000000).toFixed(1) + 'JT'},
+        neutral: {label:'Keuntungan Investasi', val:'+Rp' + Math.round(profit/1000000).toFixed(1) + 'JT'},
+        good: {label:'Total Nilai Akhir', val:'Rp' + Math.round(invested/1000000).toFixed(1) + 'JT'},
+        bars: [monthly, monthly*(1+c.rate/100), monthly*Math.pow(1+c.rate/100, c.years)],
+        insight: `Investasi <strong>Rp${c.daily.toLocaleString('id-ID')}/hari</strong> = Rp${Math.round(monthly).toLocaleString('id-ID')}/bulan. Dengan return ${c.rate}%/tahun selama ${c.years} tahun, uangmu bisa tumbuh jadi <strong>Rp${Math.round(invested/1000000).toFixed(1)}JT</strong> — profit <strong>Rp${Math.round(profit/1000000).toFixed(1)}JT</strong>!`
+      };
+    }
+  },
+  tiktok: {
+    title: '📱 Belanja TikTok Viral',
+    controls: [
+      {id:'items', label:'Produk viral dibeli/bulan', min:1, max:20, val:5, step:1, fmt: v => `${v} produk/bulan`},
+      {id:'price', label:'Harga rata-rata per produk (Rp)', min:20000, max:500000, val:100000, step:10000, fmt: v => 'Rp' + v.toLocaleString('id-ID')},
+      {id:'years', label:'Simulasi (tahun)', min:1, max:5, val:3, step:1, fmt: v => `${v} tahun`}
+    ],
+    calc(c) {
+      const monthly = c.items * c.price;
+      const regret = monthly * 0.7;
+      const total = monthly * 12 * c.years;
+      const wasted = regret * 12 * c.years;
+      return {
+        bad: {label:'Total Dihabiskan', val:'Rp' + Math.round(total/1000000).toFixed(1) + 'JT'},
+        neutral: {label:'Estimasi Nyesel', val:'Rp' + Math.round(wasted/1000000).toFixed(1) + 'JT'},
+        good: {label:'Produk Yang Beneran Dipake', val: Math.round(30) + '%'},
+        bars: [monthly, regret, monthly*0.3],
+        insight: `Beli <strong>${c.items} produk viral/bulan</strong> = spending <strong>Rp${Math.round(monthly).toLocaleString('id-ID')}/bulan</strong>. Rata-rata 70% produk TikTok tidak dipakai lagi setelah sebulan — artinya <strong>Rp${Math.round(wasted/1000000).toFixed(1)}JT</strong> terbuang dalam ${c.years} tahun karena FOMO!`
+      };
+    }
+  }
+};
+
+let currentSim = null;
+let simControls = {};
+
+function selectSim(key) {
+  currentSim = key;
+  document.querySelectorAll('.sim-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.sim-card[onclick="selectSim('${key}')"]`).classList.add('active');
+  const sim = simData[key];
+  simControls = {};
+  sim.controls.forEach(c => { simControls[c.id] = c.val; });
+
+  const panel = document.getElementById('sim-panel');
+  panel.classList.add('show');
+
+  renderSimPanel();
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderSimPanel() {
+  if (!currentSim) return;
+  const sim = simData[currentSim];
+  const result = sim.calc(simControls);
+  const maxBar = Math.max(...result.bars, 1);
+
+  document.getElementById('sim-inner').innerHTML = `
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1.5rem">${sim.title}</h3>
+    <div class="sim-controls">
+      ${sim.controls.map(c => `
+        <div class="sim-control-row">
+          <div class="sim-control-label">${c.label}</div>
+          <input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${simControls[c.id]}"
+            oninput="updateSim('${c.id}', this.value)" style="flex:1;accent-color:var(--pink)">
+          <div class="sim-val" id="sim-val-${c.id}">${c.fmt(simControls[c.id])}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="sim-results">
+      <div class="sim-result-card bad">
+        <div class="sim-result-label">${result.bad.label}</div>
+        <div class="sim-result-val">${result.bad.val}</div>
+      </div>
+      <div class="sim-result-card neutral">
+        <div class="sim-result-label">${result.neutral.label}</div>
+        <div class="sim-result-val">${result.neutral.val}</div>
+      </div>
+      <div class="sim-result-card good">
+        <div class="sim-result-label">${result.good.label}</div>
+        <div class="sim-result-val">${result.good.val}</div>
+      </div>
+    </div>
+    <div class="sim-chart">
+      <div class="sim-chart-title">Visualisasi per bulan</div>
+      <div class="bar-chart">
+        ${result.bars.map((v, i) => `
+          <div class="bar-wrap">
+            <div style="flex:1;display:flex;align-items:flex-end">
+              <div class="bar ${i===0?'spent':i===1?'spent':'saved'}"
+                style="height:${Math.max(8, Math.round(v/maxBar*100))}%;opacity:${i===0?1:i===1?0.7:0.9}"></div>
+            </div>
+            <div class="bar-label">${['Sekarang','Pertengahan','Akhir'][i]||''}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="sim-insight">${result.insight}</div>
+  `;
+}
+
+function updateSim(id, rawVal) {
+  const sim = simData[currentSim];
+  const ctrl = sim.controls.find(c => c.id === id);
+  const val = ctrl.step < 1 ? parseFloat(rawVal) : parseInt(rawVal);
+  simControls[id] = val;
+  const valEl = document.getElementById('sim-val-' + id);
+  if (valEl) valEl.textContent = ctrl.fmt(val);
+
+  const result = sim.calc(simControls);
+  const maxBar = Math.max(...result.bars, 1);
+
+  const resCards = document.querySelectorAll('.sim-result-card .sim-result-val');
+  if (resCards[0]) resCards[0].textContent = result.bad.val;
+  if (resCards[1]) resCards[1].textContent = result.neutral.val;
+  if (resCards[2]) resCards[2].textContent = result.good.val;
+
+  const barEls = document.querySelectorAll('.bar');
+  result.bars.forEach((v, i) => {
+    if (barEls[i]) barEls[i].style.height = Math.max(8, Math.round(v/maxBar*100)) + '%';
+  });
+
+  const insightEl = document.querySelector('.sim-insight');
+  if (insightEl) insightEl.innerHTML = result.insight;
+}
+</script>
+</body>
+</html>
